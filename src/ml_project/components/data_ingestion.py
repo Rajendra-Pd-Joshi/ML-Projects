@@ -8,6 +8,7 @@ from sklearn.model_selection import train_test_split
 from ml_project.exception import CustomException
 from ml_project.logger import logging
 from ml_project.components.data_transformation import DataTransformation
+from ml_project.components.model_trainer import ModelTrainer,ModelTrainerConfig
 
 
 @dataclass
@@ -54,3 +55,8 @@ if __name__ == "__main__":
 
     data_transformation = DataTransformation()
     train_arr, test_arr, _ = data_transformation.initiate_data_transformation(train_data, test_data)
+
+    modeltrainer = ModelTrainer()
+    r2_square= modeltrainer.initiate_model_trainer(train_arr, test_arr,preprocessor_path = None)
+
+    print(f"R2 score of the best model is: {r2_square}")
