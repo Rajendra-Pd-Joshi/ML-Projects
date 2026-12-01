@@ -6,3 +6,9 @@ scikit-learn
 xgboost
 catboost
 dill
+pydantic
+fastapi
+uvicorn
+
+jinja2 
+python-multipart
